@@ -53,16 +53,20 @@ public class ExampleShip extends BasicSpaceship {
 
             return new BrakeCommand(0.0);
          }
-         else if(shipStatus.getSpeed() < 2) {
+         else if((shipStatus.getSpeed() < 2) && (shipStatus.getPosition().getDistanceTo(midpoint)>200)) {
             System.out.println("shooting");
             return new FireTorpedoCommand('F');
          }
          
          
         
-        else if (shipStatus.getSpeed() == 2) {
+        else if (shipStatus.getPosition().getDistanceTo(midpoint)<100) {
         System.out.println("radar scanning...");
         return new RadarCommand(4);
+        }
+        else if ((shipStatus.getSpeed() < 2) && (shipStatus.getPosition().getDistanceTo(midpoint)<200)) {
+        System.out.println("Results: ");
+         System.out.println(env.getRadar());
         }
         return new FireTorpedoCommand('F');
     }
